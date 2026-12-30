@@ -24,7 +24,7 @@ export function setupPage(still) {
     const q = search.value.trim().toLowerCase();
     let shown = 0;
     for (const c of cards) {
-      const text = (c.dataset.words + ' ' + c.querySelector('.meta').textContent + ' ' + c.lastElementChild.textContent).toLowerCase();
+      const text = (c.dataset.words + ' ' + c.querySelector('.meta').textContent + ' ' + c.querySelector(':scope > p').textContent).toLowerCase();
       c.hidden = !((tag === 'all' || c.dataset.tags.split(' ').includes(tag)) && text.includes(q));
       if (!c.hidden) shown++;
     }
@@ -36,6 +36,18 @@ export function setupPage(still) {
     filter();
   }));
   search.addEventListener('input', filter);
+
+  // Launch videos: nothing downloads until someone presses the button.
+  const player = $('#player'), video = player.querySelector('video');
+  document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => {
+    video.src = b.dataset.video;
+    player.querySelector('b').textContent = b.dataset.title;
+    player.showModal();
+    video.play().catch(() => {});
+  }));
+  player.addEventListener('click', e => { if (e.target === player) player.close(); });
+  player.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+  player.addEventListener('keydown', e => e.stopPropagation()); // F would start film mode behind the video
 
   // Draft-to-live slider: the draft is the finished screen again, drawn as grey boxes.
   const cmp = $('#cmp'), range = cmp.querySelector('input');

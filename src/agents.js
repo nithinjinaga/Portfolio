@@ -3,7 +3,8 @@
 const COLORS = ['#FFA94D', '#3BD9EC', '#A98BFF', '#FF7EB3', '#5EE6B0', '#FFD43B', '#FF8A80', '#7AA8FF'];
 const ARROW = 'M3 2v17.2l4.7-3.9 3 6.9 4-1.8-3-6.7 6.5-.5z';
 const small = matchMedia('(max-width:760px)').matches;
-const START = small ? 9 : 18, MAX = small ? 12 : 22;
+const START = small ? 9 : 12, MAX = small ? 12 : 15;
+const SPEED = 1.45; // how fast agents build; 1 is the original pace
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -54,7 +55,7 @@ export function createBuild({ page }) {
     el.classList.add('on');
     if (kind === 'text') return typer(el);
     if (kind === 'num') return counter(el);
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420 / SPEED, easing: 'ease-out' });
     return { time: .34, step() {}, end() {} };
   }
 
@@ -278,7 +279,7 @@ export function createBuild({ page }) {
         if (!l || !startJob(l)) { lastStart = clock; break; }
         lastStart = Math.max(lastStart + .032, clock - .1);
       }
-      for (const j of [...jobs]) runJob(j, dt);
+      for (const j of [...jobs]) runJob(j, dt * SPEED);
       for (const a of agents) if (!a.busy) idle(a, dt);
       if (built === layers.length && !jobs.length) finale = { t: 0, drop: 1.3, merged: 0 };
     } else runFinale(dt);
