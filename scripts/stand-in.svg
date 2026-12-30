@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="1200" height="1500">
+<defs>
+<clipPath id="b"><path d="M20 1000C35 850 120 790 275 742C335 722 352 690 350 600L515 590C512 668 528 712 590 738C705 780 772 850 786 1000Z"/></clipPath>
+<clipPath id="h"><path d="M262 372C250 225 340 128 452 130C570 132 640 222 626 350C623 385 634 410 645 440C650 456 632 462 624 468C626 482 622 490 617 497C621 508 616 517 610 523C611 568 578 612 520 618C470 622 430 612 400 640L350 640C352 600 330 560 306 505C282 470 266 430 262 372Z"/></clipPath>
+<linearGradient id="t" x1="0" x2="1"><stop offset=".45" stop-color="#e3261b" stop-opacity="0"/><stop offset=".8" stop-color="#ff3a2c"/></linearGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#161619"/><stop offset="1" stop-color="#0f0f11"/></linearGradient>
+<linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#111113"/><stop offset="1" stop-color="#1a1113"/></linearGradient>
+<filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="k" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<g clip-path="url(#b)"><rect width="800" height="1000" fill="url(#s)"/>
+<path d="M350 742C400 800 510 800 575 735L520 640L350 650Z" fill="#151314"/>
+<path d="M336 728C390 812 520 812 592 736" fill="none" stroke="#0a0a0c" stroke-width="12"/>
+<path d="M350 600C400 660 480 660 515 620L515 690C460 700 390 690 350 640Z" fill="#0b0b0d" opacity=".7"/>
+<path d="M515 590C512 668 528 712 590 738C705 780 772 850 786 1000" fill="none" stroke="url(#t)" stroke-width="44" filter="url(#g)"/>
+<path d="M515 590C512 668 528 712 590 738C705 780 772 850 786 1000" fill="none" stroke="#ff5a4a" stroke-width="7" filter="url(#k)"/></g>
+<g clip-path="url(#h)"><rect width="800" height="1000" fill="url(#f)"/>
+<path d="M240 100H660V300C630 262 600 262 560 268C500 278 440 262 408 300C392 330 398 372 380 392C366 372 340 380 342 412C346 446 356 470 352 540L230 540Z" fill="#0c0c0e"/>
+<path d="M452 130C570 132 640 222 626 350C623 385 634 410 645 440C650 456 632 462 624 468C626 482 622 490 617 497C621 508 616 517 610 523C611 568 578 612 520 618" fill="none" stroke="url(#t)" stroke-width="40" filter="url(#g)"/>
+<path d="M430 130C570 128 640 222 626 350C623 385 634 410 645 440C650 456 632 462 624 468C626 482 622 490 617 497C621 508 616 517 610 523C611 568 578 612 520 618" fill="none" stroke="#ff5a4a" stroke-width="7" filter="url(#k)"/></g>
+</svg>
